@@ -1,0 +1,48 @@
+
+{
+  "name": "Cliff Amadeus F. Evangelio",
+  "username": "cliffamadeus",
+  "title": "Academe | Software Developer",
+  "location": "Bukidnon, Philippines",
+  "about": "Building software, exploring the outdoors, and working with data.",
+  "avatar": "CAFE",
+  "system": {
+    "os": "Human / Developer",
+    "kernel": "Curiosity-driven",
+    "uptime": "Always learning",
+    "resolution": "Ideas → Systems",
+    "architecture": "Full-stack / Geospatial"
+  },
+  "skills": [
+    "PHP",
+    "JavaScript",
+    "Python",
+    "MySQL",
+    "HTML / CSS",
+    "Leaflet / GIS",
+    "Docker",
+    "IoT"
+  ],
+  "interests": [
+    "Software Engineering",
+    "Geospatial Systems",
+    "Mountaineering",
+    "Trail Running"
+  ],
+  "projects": [
+    {
+      "name": "StackLab",
+      "description": "A codelab-inspired platform for interactive learning activities.",
+      "tech": ["PHP", "MySQL", "JavaScript"]
+    },
+    {
+      "name": "SAR Mapping",
+      "description": "A geospatial mapping tool for search and rescue operations.",
+      "tech": ["PHP", "Leaflet", "MySQL", "EXIF"]
+    }
+  ],
+  "links": {
+    "github": "https://github.com/cliffamadeus",
+    "email": "mailto:cafevangelio@gmail.com"
+  }
+}
