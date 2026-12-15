@@ -7,9 +7,8 @@
   "about": "Building software, exploring the outdoors, and working with data.",
   "avatar": "CAFE",
   "system": {
-    "os": "Human / Developer",
     "kernel": "Curiosity-driven",
-    "uptime": "Always learning",
+    "uptime": "sep-20-1996",
     "resolution": "Ideas → Systems",
     "architecture": "Full-stack / Geospatial"
   },
@@ -31,13 +30,13 @@
   ],
   "projects": [
     {
-      "name": "StackLab",
-      "description": "A codelab-inspired platform for interactive learning activities.",
+      "name": "Buddy",
+      "description": "A academe platform for course planning engine for a college program",
       "tech": ["PHP", "MySQL", "JavaScript"]
     },
     {
-      "name": "SAR Mapping",
-      "description": "A geospatial mapping tool for search and rescue operations.",
+      "name": "Beacon",
+      "description": "A geospatial mapping tool for alumni distribution across the globe",
       "tech": ["PHP", "Leaflet", "MySQL", "EXIF"]
     }
   ],

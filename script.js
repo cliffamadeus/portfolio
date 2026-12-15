@@ -1,4 +1,3 @@
-
 fetch("portfolio.json")
     .then(response => {
         if (!response.ok) {
@@ -103,12 +102,27 @@ fetch("portfolio.json")
 
         const systemInfo = document.getElementById("system-info");
 
+        // Grab raw uptime from either top-level or inside data.system
+        const rawUptime = data.uptime ?? data.system?.uptime;
+
         const system = {
             "Name": data.name,
             "Title": data.title,
             "Location": data.location,
             ...data.system
         };
+
+        // Find existing "uptime" key (case-insensitive) and format it in place,
+        // otherwise add it.
+        const uptimeKey = Object.keys(system).find(
+            key => key.toLowerCase() === "uptime"
+        );
+
+        if (uptimeKey) {
+            system[uptimeKey] = formatUptime(rawUptime);
+        } else {
+            system["uptime"] = formatUptime(rawUptime);
+        }
 
         Object.entries(system).forEach(([key, value]) => {
 
@@ -129,6 +143,32 @@ fetch("portfolio.json")
             systemInfo.appendChild(row);
 
         });
+
+
+        // =========================
+        // LIVE UPTIME TICKER
+        // =========================
+
+        function refreshUptime() {
+
+            const rows = systemInfo.querySelectorAll(".system-row");
+
+            rows.forEach(row => {
+
+                const label = row.querySelector(".system-label");
+                if (!label) return;
+
+                const key = label.textContent.replace(":", "").toLowerCase();
+
+                if (key === "uptime") {
+                    row.querySelector(".system-value").textContent =
+                        formatUptime(rawUptime);
+                }
+
+            });
+        }
+
+        setInterval(refreshUptime, 1000);
 
 
         // =========================
@@ -243,4 +283,82 @@ function renderTags(elementId, items) {
 
     container.appendChild(tagList);
 
+}
+
+
+// =========================
+// UPTIME → YEARS OLD WITH TIME
+// =========================
+
+const MONTHS = {
+    jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
+    jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11
+};
+
+function parseUptime(str) {
+
+    if (!str) return null;
+
+    const parts = String(str).toLowerCase().trim().split("-");
+    if (parts.length !== 3) return null;
+
+    const [mon, day, year] = parts;
+    const monthIndex = MONTHS[mon.slice(0, 3)];
+
+    if (monthIndex === undefined) return null;
+
+    return new Date(
+        parseInt(year, 10),
+        monthIndex,
+        parseInt(day, 10)
+    );
+}
+
+function calculateAge(startDate) {
+
+    const now = new Date();
+
+    let years   = now.getFullYear() - startDate.getFullYear();
+    let months  = now.getMonth()    - startDate.getMonth();
+    let days    = now.getDate()     - startDate.getDate();
+    let hours   = now.getHours()    - startDate.getHours();
+    let minutes = now.getMinutes()  - startDate.getMinutes();
+    let seconds = now.getSeconds()  - startDate.getSeconds();
+
+    if (seconds < 0) { seconds += 60; minutes--; }
+    if (minutes < 0) { minutes += 60; hours--; }
+    if (hours   < 0) { hours   += 24; days--; }
+
+    if (days < 0) {
+        const prevMonthDays = new Date(
+            now.getFullYear(),
+            now.getMonth(),
+            0
+        ).getDate();
+
+        days += prevMonthDays;
+        months--;
+    }
+
+    if (months < 0) { months += 12; years--; }
+
+    return { years, months, days, hours, minutes, seconds };
+}
+
+function formatUptime(str) {
+
+    const start = parseUptime(str);
+    if (!start || isNaN(start)) return "unknown";
+
+    const { years, months, days, hours, minutes, seconds } =
+        calculateAge(start);
+
+    const pad = (n) => String(n).padStart(2, "0");
+
+    const yearLabel  = years  === 1 ? "year"  : "Y";
+    const monthLabel = months === 1 ? "month" : "M";
+    const dayLabel   = days   === 1 ? "day"   : "D";
+
+    return `${years}${yearLabel}${months}${monthLabel}${days}${dayLabel} ` +
+           `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
 }
